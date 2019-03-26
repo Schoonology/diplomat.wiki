@@ -57,3 +57,45 @@ Status:
 Running this specification through Diplomat provides output that `Status` is not expected.
 
 Currently supported file extensions for specifications: `.txt`, `.md`, `.markdown`.
+
+### Alternate Printers
+
+#### `--tap`
+
+Diplomat supports tap output, by passing the `tap` flag:
+
+```
+$ bin/diplomat --tap examples/simple/pass.txt --address https://httpbin.org
+TAP version 13
+ok 0 GET /status/200 -> 200
+```
+
+#### `--debug`
+
+The `debug` flag provides additional information about the differences between the specification's request and response. This flag should not be used in production.
+
+```
+$ bin/diplomat --debug examples/simple/pass.txt --address https://httpbin.org
+GET /status/200 -> 200
+{*http.Response}.Headers["Access-Control-Allow-Credentials"]:
+        -: <non-existent>
+        +: "true"
+{*http.Response}.Headers["Access-Control-Allow-Origin"]:
+        -: <non-existent>
+        +: "*"
+{*http.Response}.Headers["Connection"]:
+        -: <non-existent>
+        +: "keep-alive"
+{*http.Response}.Headers["Content-Type"]:
+        -: <non-existent>
+        +: "text/html; charset=utf-8"
+{*http.Response}.Headers["Date"]:
+        -: <non-existent>
+        +: "Mon, 18 Mar 2019 14:04:02 GMT"
+{*http.Response}.Headers["Server"]:
+        -: <non-existent>
+        +: "nginx"
+{*http.Response}.Body:
+        -: []uint8(nil)
+        +: []uint8{}
+```
