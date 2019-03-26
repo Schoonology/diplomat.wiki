@@ -14,7 +14,7 @@ bin/diplomat examples/simple/pass.txt --address https://httpbin.org
 
 In order to define a test in Diplomat, you'll need to provide what we call a _specification_. A specification is a file containing a request and its expected response.
 
-Here's an extremely simple specification, that just checks for a status code (`examples/simple/pass.txt`):
+This is an example of a lightweight specification that checks for a status code (`examples/simple/pass.txt`):
 
 ```
 You can put any amount of text above the specification in a text file.
