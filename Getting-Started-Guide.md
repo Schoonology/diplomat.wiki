@@ -1,0 +1,59 @@
+To see the usage information for diplomat, pass the `--help` flag:
+
+```sh
+bin/diplomat --help
+```
+
+Diplomat accepts one or more files or globs, and a required `--address` argument containing the host URL.
+
+```sh
+bin/diplomat examples/simple/pass.txt --address https://httpbin.org
+```
+
+## Writing Specifications
+
+In order to define a test in Diplomat, you'll need to provide what we call a _specification_. A specification is a file containing a request and its expected response.
+
+Here's an extremely simple specification, that just checks for a status code (`examples/simple/pass.txt`):
+
+```
+You can put any amount of text above the specification in a text file.
+Like comments, it will be ignored by the parser.
+
+> GET /status/200 HTTP/1.1
+>
+< HTTP/1.1 200 OK
+< Content-Length: 0
+<
+```
+
+To run this specification as a test using Diplomat:
+
+```
+$ bin/diplomat examples/simple/pass.txt --address https://httpbin.org
+✓ GET /status/200 -> 200
+```
+
+The command doesn't output any diff information, which means the test passed. Let's look at a specification that we know will fail (`examples/simple/fail.txt`):
+
+```
+We don't expect this specification to pass, because the status code and text don't match!
+
+> GET /status/200 HTTP/1.1
+>
+< HTTP/1.1 422 UNPROCESSABLE ENTITY
+< Content-Length: 0
+<
+```
+
+```
+$ bin/diplomat examples/simple/fail.txt --address https://httpbin.org
+✗ GET /status/200 -> 422
+Status:
+        - 422 UNPROCESSABLE ENTITY
+        + 200 OK
+```
+
+Running this specification through Diplomat provides output that `Status` is not expected.
+
+Currently supported file extensions for specifications: `.txt`, `.md`, `.markdown`.
