@@ -1,3 +1,19 @@
+## Installation
+
+```sh
+# download the repo code
+git clone git@github.com:testdouble/diplomat.git
+cd diplomat
+
+# build the binary
+make
+
+# link the binary to make the tool available globally
+make install
+```
+
+## Usage
+
 To see the usage information for diplomat, pass the `--help` flag:
 
 ```sh
