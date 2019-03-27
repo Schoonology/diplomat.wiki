@@ -5,7 +5,7 @@
 git clone git@github.com:testdouble/diplomat.git
 cd diplomat
 
-# build the binary
+# build the binary in bin/diplomat
 make
 
 # link the binary to make the tool available globally
